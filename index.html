@@ -31,8 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,600;1,500&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1817);--ink:light-dark(#111,#f4f1ee);--link:light-dark(#b23c00,#ff8a50);--rule:light-dark(#111,#6b6560);--orange:#ff671f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--link:#b23c00;--rule:#111;--orange:#ff671f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Libre Franklin",Arial,sans-serif;overflow-x:clip}
@@ -48,13 +47,11 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 .black{background:#111;color:#fff}.black a{color:#fff}
 nav{display:flex;flex-wrap:wrap;gap:0 26px}
 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
-.hero{padding-top:14px;padding-bottom:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 36px}
-.hero nav{grid-column:1/-1}
-.intro{align-self:center;padding:36px 0 56px}
-.roles{margin:26px 0;display:grid;gap:12px;font-size:17px;line-height:1.4}
+.bar{padding:8px max(16px,5vw,(100vw - 1200px)/2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 48px;align-items:center;padding-block:clamp(28px,4vw,56px)}
+.roles{margin-top:26px;display:grid;gap:12px;line-height:1.4}
 .roles b{display:block;font-size:19px}
-.hero img{display:block;width:100%;height:auto;max-width:600px;align-self:end;justify-self:end;margin-bottom:-3%}
-.hero{overflow:hidden}
+.hero img{display:block;width:100%;height:auto}
 .big{font-weight:500;font-size:clamp(23px,2.7vw,35px);line-height:1.32;max-width:34em;text-wrap:pretty}
 .lead{font-size:clamp(18px,1.7vw,21px)}
 .hard{padding-bottom:0}
@@ -64,26 +61,24 @@ nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;tex
 ul{list-style:none;margin:0;padding:0}
 .courses{columns:2;column-gap:36px}.courses li{break-inside:avoid;border-top:1px solid var(--rule);padding:11px 0;line-height:1.4}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;background:#111;color:#fff!important;font-weight:600;text-decoration:none}.btn:hover{background:#333}
-.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.links a{display:flex;align-items:center;min-height:52px;border-top:1px solid #666;text-decoration:none;font-weight:600;line-height:1.3;padding:8px 0}.links a:hover{color:var(--orange)}
-.black footer{margin-top:48px;font-size:15px}
-@media(max-width:640px){.two,.hero{grid-template-columns:minmax(0,1fr)}.intro{padding:22px 0 8px}.hero img{width:88%;justify-self:center}nav{gap:0 20px}.courses{columns:1}}
-@media(max-width:420px){.links{grid-template-columns:minmax(0,1fr)}}
+.others{font-size:21px;margin:4px 0 12px}
+@media(max-width:640px){.two,.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:min(260px,72%)}nav{gap:0 20px}.courses{columns:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="band orange hero">
-<nav aria-label="Main"><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#expert">Expert witness</a><a href="#contact">Contact</a><a href="Logvinenko_CV_Full.pdf">CV</a></nav>
-<div class="intro">
+<header>
+<nav class="bar orange" aria-label="Main"><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#expert">Expert witness</a><a href="#contact">Contact</a><a href="Logvinenko_CV_Full.pdf">CV</a></nav>
+<div class="band hero">
+<div>
 <h1>Igor Logvinenko</h1>
 <div class="roles"><div><b>Associate Professor</b>Diplomacy and World Affairs, Occidental College</div><div><b>Faculty Director</b>John Parke Young Initiative on the Global Political Economy</div></div>
-<p>I teach and write about the global political economy: the renewable energy transition, corruption and international finance, and the politics of authoritarian regimes.</p>
 </div>
 <img src="portrait.png" width="940" height="979" alt="Engraved portrait of Igor Logvinenko">
+</div>
 </header>
 <main>
-<section class="band two" id="research">
+<section class="band two" id="research" style="padding-top:0">
 <h2>Research</h2>
 <div><p class="lead">My first book, <em>Global Finance, Local Control: Corruption and Wealth in Contemporary Russia</em> (Cornell University Press, 2021), examines how money and power shaped Russia's integration into the global financial system. It was co-winner of the 2023 Best Book Award from the International Political Economy Section of the International Studies Association.</p></div>
 </section>
@@ -111,7 +106,8 @@ ul{list-style:none;margin:0;padding:0}
 <h2>Teaching</h2>
 <div>
 <p>I teach in the Diplomacy and World Affairs department at Occidental College, from introductory surveys of international relations and global political economy to upper-level seminars on authoritarianism, energy and climate, and research design.</p>
-<div class="now">Spring 2027<h3>The Global Politics of Climate and Energy</h3></div>
+<div class="now">Spring 2027<h3>The Global Politics of Climate and Energy</h3>(syllabus available Jan 19)</div>
+<h3 class="others">Other courses</h3>
 <ul class="courses"><li>International Relations: The Changing Rules of the Game</li><li>Global Political Economy</li><li>Politics of Russia and Eurasia</li><li>Authoritarianism in the Age of Globalization</li><li>Junior Seminar: Advanced Topics in Global Sustainability</li><li>Qualitative Methods and Research Design</li></ul>
 </div>
 </section>
@@ -124,10 +120,6 @@ ul{list-style:none;margin:0;padding:0}
 <p>Before Occidental, I taught at Wellesley College and held fellowships and affiliations at Harvard's Davis Center, Columbia's Harriman Institute and the Middlebury Institute in Monterey. I hold a Ph.D. in Government from Cornell University and am a native of Bishkek, Kyrgyzstan.</p>
 </section>
 </main>
-<div class="band black" id="contact">
-<div class="two"><h2>Contact</h2>
-<div class="links"><a href="mailto:ilogvinenko@oxy.edu">Email</a><a href="https://www.oxy.edu/academics/faculty/igor-logvinenko">Occidental Profile</a><a href="https://scholar.google.com/citations?user=0izvrdQAAAAJ&hl=en">Google Scholar</a><a href="https://powershiftchronicles.substack.com/">Substack</a><a href="Logvinenko_CV_Full.pdf">CV</a><a href="https://calendar.app.google/NoaCnmF8w5HrUezr6">Book Office Hours</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScHhS7KNy-N47iyE7yh7NF0guVPbI536ZwWKrf8Xvl2AvNDvw/viewform">Request a Letter of Recommendation</a></div></div>
-<footer><a href="https://www.oxy.edu">Occidental College</a>, Los Angeles</footer>
-</div>
+<footer id="contact"><nav class="bar orange" aria-label="Contact"><a href="mailto:ilogvinenko@oxy.edu">Email</a><a href="https://www.oxy.edu/academics/faculty/igor-logvinenko">Occidental Profile</a><a href="https://scholar.google.com/citations?user=0izvrdQAAAAJ&hl=en">Google Scholar</a><a href="https://powershiftchronicles.substack.com/">Substack</a><a href="Logvinenko_CV_Full.pdf">CV</a><a href="https://calendar.app.google/NoaCnmF8w5HrUezr6">Book Office Hours</a><a href="https://docs.google.com/forms/d/e/1FAIpQLScHhS7KNy-N47iyE7yh7NF0guVPbI536ZwWKrf8Xvl2AvNDvw/viewform">Request a Letter of Recommendation</a></nav></footer>
 </body>
 </html>
